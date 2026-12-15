@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etcha Sketch</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  
+ <body>  
+ 
+ <button id ="resize-btn">Change Grid Size Button</button>
+ <div class="container"></div>
+
+<script>
+const userSizeButton = document.querySelector('#resize-btn');
+const grid = document.querySelector('.container');
+
+userSizeButton.addEventListener('click',() => {
+	let gridChoice = prompt('enter a size max 128');
+	let gridSide = Number(gridChoice);
+	let gridSize = gridSide * gridSide;
+	let squareDimensions = 640 / gridSide;
+	grid.innerHTML = '';
+
+
+		
+for (let i = 0; i  <gridSize; i++){
+	const box = document.createElement('div');	
+		box.classList.add('grid-square');
+		box.style.height = squareDimensions +'px';
+		box.style.width = squareDimensions +'px';		
+		grid.appendChild(box);		
+	
+}
+		const squares = document.querySelectorAll('.grid-square');
+		squares.forEach((square) => {		
+			square.addEventListener('mouseenter',() => {
+			square.style.backgroundColor = "black";
+			});
+		});
+
+
+});
+ 
+ 
+ </script>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ </body>
+</html>
