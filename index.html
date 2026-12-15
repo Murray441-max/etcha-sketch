@@ -20,6 +20,9 @@ const grid = document.querySelector('.container');
 
 userSizeButton.addEventListener('click',() => {
 	let gridChoice = prompt('enter a size max 128');
+	if (gridChoice >= 128){
+		gridChoice = 128;
+		}
 	let gridSide = Number(gridChoice);
 	let gridSize = gridSide * gridSide;
 	let squareDimensions = 640 / gridSide;
